@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Use system fonts for better mobile compatibility */
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/fonts/SF-Pro-Display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Improve loading performance */
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/fonts/SF-Pro-Display-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; /* Improve loading performance */
+}
+
+/* iOS and Android Safe Area Support */
+:root {
+  /* Safe area insets - will be populated by JavaScript */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  
+  /* Dynamic safe area values for different screen sizes */
+  --safe-area-top: 0px;
+  --safe-area-bottom: 0px;
+  --safe-area-left: 0px;
+  --safe-area-right: 0px;
+  
+  /* Android-specific safe area values */
+  --android-status-bar-height: 24px;
+  --android-navigation-bar-height: 48px;
+}
+
+/* iOS and Android safe area handling */
+@supports (padding: max(0px)) {
+  :root {
+    --safe-area-top: max(var(--sat), 20px);
+    --safe-area-bottom: max(var(--sab), 20px);
+    --safe-area-left: max(var(--sal), 16px);
+    --safe-area-right: max(var(--sar), 16px);
+  }
+}
+
+/* Android-specific safe area adjustments */
+@supports not (padding: max(0px)) {
+  :root {
+    --safe-area-top: var(--android-status-bar-height);
+    --safe-area-bottom: var(--android-navigation-bar-height);
+    --safe-area-left: 16px;
+    --safe-area-right: 16px;
+  }
+}
+
+/* Ensure viewport height accounts for safe areas on iOS and Android */
+html {
+  height: 100%;
+  height: -webkit-fill-available;
+}
+
+body {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  /* Use viewport units with safe area consideration */
+  min-height: calc(100vh + var(--safe-area-top) + var(--safe-area-bottom));
+}
+
+/* Safe area utility classes */
+.safe-area-top {
+  padding-top: var(--safe-area-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: var(--safe-area-bottom);
+}
+
+.safe-area-left {
+  padding-left: var(--safe-area-left);
+}
+
+.safe-area-right {
+  padding-right: var(--safe-area-right);
+}
+
+.safe-area-x {
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+}
+
+.safe-area-y {
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+.safe-area-all {
+  padding: var(--safe-area-top) var(--safe-area-right) var(--safe-area-bottom) var(--safe-area-left);
+}
+
+/* Mobile viewport height for iOS and Android */
+.mobile-viewport-height {
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: calc(100vh - var(--safe-area-top) - var(--safe-area-bottom));
+}
+
+/* Status bar height for mobile */
+.status-bar-height {
+  height: var(--safe-area-top);
+}
+
+/* Navigation bar height for mobile */
+.navigation-bar-height {
+  height: var(--safe-area-bottom);
+}
+
+/* Android-specific classes */
+.android-status-bar-height {
+  height: var(--android-status-bar-height);
+}
+
+.android-navigation-bar-height {
+  height: var(--android-navigation-bar-height);
+}
+
+/* Prevent zoom on input focus for iOS */
+input, textarea, select {
+  font-size: 16px;
+}
+
+/* Mobile scroll behavior for iOS and Android */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Mobile tap highlight for iOS and Android */
+.mobile-tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile user selection for iOS and Android */
+.mobile-no-select {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Android-specific scroll behavior */
+.android-scroll {
+  -webkit-overflow-scrolling: auto;
+  overscroll-behavior: contain;
+}
+
+/* Android-specific tap highlight */
+.android-tap-highlight {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Hide scrollbar for horizontal scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
